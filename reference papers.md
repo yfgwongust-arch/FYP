@@ -1,3 +1,7 @@
 # Research papers for references
 
-[A Closed-Loop Multi-Agent Framework for Robust Multi-Robot Manipulation Yi-Xiang He1](https://arxiv.org/html/2607.06990v1)
+[Voxposer](https://arxiv.org/abs/2307.05973)
+
+[Easy SLAM with ROS using slam_toolbox](https://www.youtube.com/watch?v=ZaiA3hWaRzE)
+
+[Nav2](https://www.youtube.com/watch?v=jkoGkAd0GYk)
