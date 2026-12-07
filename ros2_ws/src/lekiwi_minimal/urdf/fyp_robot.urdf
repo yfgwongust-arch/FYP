@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<robot name="lekiwi_trolley">
+
+  <!-- ================= 1. 基础坐标系 ================= -->
+  <link name="base_footprint"/>
+  
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <!-- 高度设為 0.04m，等同车轮半径，令三个轮啱啱贴地 -->
+    <origin xyz="0 0 0.04" rpy="0 0 0"/>
+  </joint>
+  
+  <!-- 底盘中心：范围由离地 1cm 去到 12.4cm (0.04 + 0.027 + 0.114/2 = 0.124m) -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.027" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.12" length="0.114"/></geometry>
+      <material name="blue"><color rgba="0 0 1 1"/></material>
+    </visual>
+  </link>
+
+  <!-- ================= 2. 推车外观 (固定在底盘上) ================= -->
+  <!-- 将 chassis 嘅原点对齐地面 (base_footprint, z=0) -->
+  <joint name="chassis_mount_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis"/>
+    <origin xyz="0 0 0.34" rpy="0 0 1.5708"/>
+  </joint>
+
+  <link name="chassis"> 
+    <visual>
+      <!-- 如喺 RViz 见到推车仲有偏移，统一微调以下三个 link 嘅呢行 xyz -->
+      <origin xyz="-0.01668 0.502 0.515" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://lekiwi_minimal/meshes/raskogbody.stl" scale="0.0009 0.001 0.0009" />
+      </geometry>
+      <material name="chassis_mat"><color rgba="0.149 0.251 0.502 1.0"/></material>
+    </visual>
+  </link>
+
+  <link name="chassis_geom_1">
+    <visual>
+      <origin xyz="-0.01668 0.502 0.515" rpy="1.5708 0 0" />
+      <geometry><mesh filename="package://lekiwi_minimal/meshes/raskogwheel1.stl" scale="0.0009 0.001 0.0009" /></geometry>
+    </visual>
+  </link>
+  <joint name="fixed_chassis_geom_1" type="fixed">
+    <parent link="chassis" /><child link="chassis_geom_1" />
+  </joint>
+
+  <link name="chassis_geom_2">
+    <visual>
+      <origin xyz="-0.01668 0.502 0.515" rpy="1.5708 0 0" />
+      <geometry><mesh filename="package://lekiwi_minimal/meshes/raskogwheel2.stl" scale="0.0009 0.001 0.0009" /></geometry>
+    </visual>
+  </link>
+  <joint name="fixed_chassis_geom_2" type="fixed">
+    <parent link="chassis" /><child link="chassis_geom_2" />
+  </joint>
+
+  <!-- ================= 3. 三个全向轮 ================= -->
+  <!-- 左轮 -->
+  <link name="left_wheel_link">
+    <visual><geometry><cylinder radius="0.04" length="0.03"/></geometry><material name="black"><color rgba="0.1 0.1 0.1 1"/></material></visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="-0.114 0.066 0" rpy="-1.5708 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="2.2" velocity="5.0"/>
+  </joint>
+
+  <!-- 后轮 -->
+  <link name="back_wheel_link">
+    <visual><geometry><cylinder radius="0.04" length="0.03"/></geometry><material name="black"><color rgba="0.1 0.1 0.1 1"/></material></visual>
+  </link>
+  <joint name="back_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="back_wheel_link"/>
+    <origin xyz="0 -0.132 0" rpy="-1.5708 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="2.2" velocity="5.0"/>
+  </joint>
+
+  <!-- 右轮 -->
+  <link name="right_wheel_link">
+    <visual><geometry><cylinder radius="0.04" length="0.03"/></geometry><material name="black"><color rgba="0.1 0.1 0.1 1"/></material></visual>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0.114 0.066 0" rpy="-1.5708 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="2.2" velocity="5.0"/>
+  </joint>
+
+  <!-- ================= 4. 雷达与支撑柱 ================= -->
+  <!-- 雷达支撑柱 -->
+  <link name="lidar_support">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.015" length="0.2"/></geometry>
+      <material name="grey"><color rgba="0.5 0.5 0.5 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="lidar_support_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_support"/>
+    <origin xyz="0.025 -0.005 0.15" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 雷达本体 -->
+  <link name="laser">
+    <visual>
+      <geometry><cylinder radius="0.035" length="0.04" /></geometry>
+      <material name="red"><color rgba="1.0 0.0 0.0 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.025 -0.005 0.25" rpy="0 0 -1.5708"/>
+  </joint>
+
+  <!-- IMU (MPU6050): 14cm behind centre, 14cm above ground (base_link is 0.04 above ground -> z=0.10)
+       x forward, y left, z up -->
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="-0.14 0 0.10" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ================= 5. 控制接口 ================= -->
+  <ros2_control name="lekiwi_base" type="system">
+    <hardware>
+      <plugin>sts_hardware_interface/STSHardwareInterface</plugin>
+      <param name="serial_port">/dev/ttyACM0</param>
+      <param name="baud_rate">1000000</param>
+    </hardware>
+    <joint name="left_wheel_joint">
+      <param name="motor_id">7</param>
+      <command_interface name="velocity"/>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="temperature"/>
+    </joint>
+    <joint name="back_wheel_joint">
+      <param name="motor_id">8</param>
+      <command_interface name="velocity"/>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="temperature"/>
+    </joint>
+    <joint name="right_wheel_joint">
+      <param name="motor_id">9</param>
+      <command_interface name="velocity"/>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="temperature"/>
+    </joint>
+  </ros2_control>
+
+</robot>
