@@ -1,0 +1,25 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    base_controller:
+      type: omni_wheel_drive_controller/OmniWheelDriveController
+
+base_controller:
+  ros__parameters:
+    wheel_names:
+      - left_wheel_joint
+      - back_wheel_joint
+      - right_wheel_joint
+    wheel_offset: 1.0471975511965976  # 60 度 (PI/3)
+    robot_radius: 0.132239
+    wheel_radius: 0.051
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    enable_odom_tf: false  # EKF publishes odom->base_footprint
+    open_loop: false
+    position_feedback: false
+    cmd_vel_timeout: 0.5
