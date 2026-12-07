@@ -11,10 +11,10 @@ Also needs `sllidar_ros2` and the `sts_hardware_interface` / `omni_wheel_drive_c
 
 ## Build & run
 ```
-cd ~/lekiwi_minimal_ws
+cd ~/fyp_base_ws
 colcon build --symlink-install
 source install/setup.bash
-ros2 launch lekiwi_minimal bringup.launch.py   # base + IMU + EKF + lidar + SLAM
+ros2 launch fyp_base bringup.launch.py   # base + IMU + EKF + lidar + SLAM
 ```
 Keep the robot still for ~2 s at startup (IMU gyro calibration).
 

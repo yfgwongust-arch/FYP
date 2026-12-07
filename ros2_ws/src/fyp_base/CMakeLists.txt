@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(lekiwi_minimal)
+project(fyp_base)
 
 find_package(ament_cmake REQUIRED)
 

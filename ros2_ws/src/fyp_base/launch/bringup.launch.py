@@ -9,7 +9,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
-    pkg_path = get_package_share_directory('lekiwi_minimal')
+    pkg_path = get_package_share_directory('fyp_base')
     urdf_file = os.path.join(pkg_path, 'urdf', 'fyp_robot.urdf')
     robot_description = {'robot_description': ParameterValue(Command(['cat ', urdf_file]), value_type=str)}
 
@@ -43,7 +43,7 @@ def generate_launch_description():
 
     # IMU (MPU6050 on I2C bus 1) -> /imu/data_raw
     imu_node = Node(
-        package='lekiwi_minimal',
+        package='fyp_base',
         executable='imu_node.py',
         name='imu_node',
         output='screen',
