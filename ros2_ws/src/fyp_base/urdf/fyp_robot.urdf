@@ -33,7 +33,7 @@
       <!-- 如喺 RViz 见到推车仲有偏移，统一微调以下三个 link 嘅呢行 xyz -->
       <origin xyz="-0.01668 0.502 0.515" rpy="1.5708 0 0" />
       <geometry>
-        <mesh filename="package://lekiwi_minimal/meshes/raskogbody.stl" scale="0.0009 0.001 0.0009" />
+        <mesh filename="package://fyp_base/meshes/raskogbody.stl" scale="0.0009 0.001 0.0009" />
       </geometry>
       <material name="chassis_mat"><color rgba="0.149 0.251 0.502 1.0"/></material>
     </visual>
@@ -42,7 +42,7 @@
   <link name="chassis_geom_1">
     <visual>
       <origin xyz="-0.01668 0.502 0.515" rpy="1.5708 0 0" />
-      <geometry><mesh filename="package://lekiwi_minimal/meshes/raskogwheel1.stl" scale="0.0009 0.001 0.0009" /></geometry>
+      <geometry><mesh filename="package://fyp_base/meshes/raskogwheel1.stl" scale="0.0009 0.001 0.0009" /></geometry>
     </visual>
   </link>
   <joint name="fixed_chassis_geom_1" type="fixed">
@@ -52,7 +52,7 @@
   <link name="chassis_geom_2">
     <visual>
       <origin xyz="-0.01668 0.502 0.515" rpy="1.5708 0 0" />
-      <geometry><mesh filename="package://lekiwi_minimal/meshes/raskogwheel2.stl" scale="0.0009 0.001 0.0009" /></geometry>
+      <geometry><mesh filename="package://fyp_base/meshes/raskogwheel2.stl" scale="0.0009 0.001 0.0009" /></geometry>
     </visual>
   </link>
   <joint name="fixed_chassis_geom_2" type="fixed">
