@@ -94,7 +94,8 @@ def main():
     except KeyboardInterrupt:
         pass
     node.destroy_node()
-    rclpy.shutdown()
+    if rclpy.ok():  # the launch system's SIGINT may already have shut rclpy down
+        rclpy.shutdown()
 
 
 if __name__ == '__main__':

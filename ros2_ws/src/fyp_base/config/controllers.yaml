@@ -16,7 +16,7 @@ base_controller:
       - right_wheel_joint
     wheel_offset: 1.0471975511965976  # 60 度 (PI/3)
     robot_radius: 0.132239
-    wheel_radius: 0.051
+    wheel_radius: 0.04
     odom_frame_id: odom
     base_frame_id: base_footprint
     enable_odom_tf: false  # EKF publishes odom->base_footprint
