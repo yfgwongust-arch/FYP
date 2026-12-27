@@ -9,12 +9,12 @@ ekf_filter_node:
     base_link_frame: base_footprint
     world_frame: odom
 
-    # Wheel odometry: fuse velocities only (vx, vy, vyaw)
+    # Wheel odometry: fuse linear velocities only (vx, vy); yaw rate comes from IMU gyro
     odom0: /base_controller/odom
     odom0_config: [false, false, false,
                    false, false, false,
                    true,  true,  false,
-                   false, false, true,
+                   false, false, false,
                    false, false, false]
 
     # IMU: fuse gyro z (yaw rate) only

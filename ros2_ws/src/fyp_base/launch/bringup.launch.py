@@ -1,14 +1,20 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, TimerAction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import Command
+from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
+    slam_arg = DeclareLaunchArgument(
+        'slam',
+        default_value='true',
+        description='Whether to start slam_toolbox for mapping',
+    )
     pkg_path = get_package_share_directory('fyp_base')
     urdf_file = os.path.join(pkg_path, 'urdf', 'fyp_robot.urdf')
     robot_description = {'robot_description': ParameterValue(Command(['cat ', urdf_file]), value_type=str)}
@@ -70,18 +76,23 @@ def generate_launch_description():
     )
 
     # SLAM Toolbox (delayed so lidar / IMU calibration / TF are up first)
-    slam = TimerAction(period=6.0, actions=[
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(os.path.join(
-                get_package_share_directory('slam_toolbox'), 'launch', 'online_async_launch.py')),
-            launch_arguments={
-                'slam_params_file': os.path.join(pkg_path, 'config', 'slam_params.yaml'),
-                'use_sim_time': 'false',
-            }.items(),
-        )
-    ])
+    slam = TimerAction(
+        period=6.0,
+        condition=IfCondition(LaunchConfiguration('slam')),
+        actions=[
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(os.path.join(
+                    get_package_share_directory('slam_toolbox'), 'launch', 'online_async_launch.py')),
+                launch_arguments={
+                    'slam_params_file': os.path.join(pkg_path, 'config', 'slam_params.yaml'),
+                    'use_sim_time': 'false',
+                }.items(),
+            )
+        ],
+    )
 
     return LaunchDescription([
+        slam_arg,
         robot_state_publisher,
         controller_manager,
         joint_state_spawner,
